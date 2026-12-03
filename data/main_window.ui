@@ -1,0 +1,320 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>980</width>
+    <height>620</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Учёт строительных материалов</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="verticalLayout_main">
+    <item>
+     <widget class="QTabWidget" name="tabs">
+      <property name="currentIndex">
+       <number>0</number>
+      </property>
+      <widget class="QWidget" name="tab_stock">
+       <attribute name="title">
+        <string>Склад и остатки</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="verticalLayout_stock">
+        <item>
+         <widget class="QGroupBox" name="groupBox_add_mat">
+          <property name="title">
+           <string>Добавить новый материал в справочник</string>
+          </property>
+          <layout class="QHBoxLayout" name="horizontalLayout_add_mat">
+           <item stretch="3">
+            <widget class="QLineEdit" name="mat_name_input">
+             <property name="placeholderText">
+              <string>Наименование материала</string>
+             </property>
+            </widget>
+           </item>
+           <item stretch="1">
+            <widget class="QComboBox" name="mat_unit_input">
+             <item><property name="text"><string>шт.</string></property></item>
+             <item><property name="text"><string>меш.</string></property></item>
+             <item><property name="text"><string>т</string></property></item>
+             <item><property name="text"><string>кг</string></property></item>
+             <item><property name="text"><string>м3</string></property></item>
+             <item><property name="text"><string>м2</string></property></item>
+             <item><property name="text"><string>уп.</string></property></item>
+             <item><property name="text"><string>л</string></property></item>
+            </widget>
+           </item>
+           <item stretch="2">
+            <widget class="QDoubleSpinBox" name="mat_price_input">
+             <property name="prefix">
+              <string>Цена: </string>
+             </property>
+             <property name="maximum">
+              <double>10000000.000000000000000</double>
+             </property>
+            </widget>
+           </item>
+           <item stretch="2">
+            <widget class="QDoubleSpinBox" name="mat_min_input">
+             <property name="prefix">
+              <string>Мин. остаток: </string>
+             </property>
+             <property name="maximum">
+              <double>1000000.000000000000000</double>
+             </property>
+            </widget>
+           </item>
+           <item stretch="1">
+            <widget class="QPushButton" name="add_mat_btn">
+             <property name="text">
+              <string>Добавить</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="horizontalLayout_filter">
+          <item stretch="3">
+           <widget class="QLineEdit" name="search_input">
+            <property name="placeholderText">
+             <string>Поиск по названию...</string>
+            </property>
+           </widget>
+          </item>
+          <item stretch="1">
+           <widget class="QPushButton" name="export_btn">
+            <property name="text">
+             <string>Выгрузить остатки в CSV</string>
+            </property>
+           </widget>
+          </item>
+          <item stretch="1">
+           <widget class="QPushButton" name="del_mat_btn">
+            <property name="text">
+             <string>Удалить выбранный</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QTableWidget" name="stock_table">
+          <property name="editTriggers">
+           <set>QAbstractItemView::NoEditTriggers</set>
+          </property>
+          <property name="selectionBehavior">
+           <enum>QAbstractItemView::SelectRows</enum>
+          </property>
+          <column><property name="text"><string>ID</string></property></column>
+          <column><property name="text"><string>Наименование</string></property></column>
+          <column><property name="text"><string>Ед. изм.</string></property></column>
+          <column><property name="text"><string>Цена, руб.</string></property></column>
+          <column><property name="text"><string>Остаток</string></property></column>
+          <column><property name="text"><string>Мин. норма</string></property></column>
+          <column><property name="text"><string>Стоимость, руб.</string></property></column>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="total_label">
+          <property name="text">
+           <string>Общая стоимость материалов на складе: 0.00 руб.</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="tab_move">
+       <attribute name="title">
+        <string>Приход и списание</string>
+       </attribute>
+       <layout class="QHBoxLayout" name="horizontalLayout_move">
+        <item>
+         <widget class="QGroupBox" name="groupBox_in">
+          <property name="title">
+           <string>Оформление прихода на склад</string>
+          </property>
+          <layout class="QFormLayout" name="formLayout_in">
+           <item row="0" column="0">
+            <widget class="QLabel" name="label_in_mat">
+             <property name="text"><string>Материал:</string></property>
+            </widget>
+           </item>
+           <item row="0" column="1">
+            <widget class="QComboBox" name="in_mat_combo"/>
+           </item>
+           <item row="1" column="0">
+            <widget class="QLabel" name="label_in_amount">
+             <property name="text"><string>Количество:</string></property>
+            </widget>
+           </item>
+           <item row="1" column="1">
+            <widget class="QDoubleSpinBox" name="in_amount">
+             <property name="minimum"><double>0.010000000000000</double></property>
+             <property name="maximum"><double>1000000.000000000000000</double></property>
+            </widget>
+           </item>
+           <item row="2" column="0">
+            <widget class="QLabel" name="label_in_supplier">
+             <property name="text"><string>Поставщик:</string></property>
+            </widget>
+           </item>
+           <item row="2" column="1">
+            <widget class="QLineEdit" name="in_supplier">
+             <property name="placeholderText"><string>Например: ООО «СтройСнаб»</string></property>
+            </widget>
+           </item>
+           <item row="3" column="0">
+            <widget class="QLabel" name="label_in_note">
+             <property name="text"><string>Примечание:</string></property>
+            </widget>
+           </item>
+           <item row="3" column="1">
+            <widget class="QLineEdit" name="in_note">
+             <property name="placeholderText"><string>Номер накладной или комментарий</string></property>
+            </widget>
+           </item>
+           <item row="4" column="0" colspan="2">
+            <widget class="QPushButton" name="in_btn">
+             <property name="text"><string>Провести приход</string></property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="QGroupBox" name="groupBox_out">
+          <property name="title">
+           <string>Списание / выдача на объект</string>
+          </property>
+          <layout class="QFormLayout" name="formLayout_out">
+           <item row="0" column="0">
+            <widget class="QLabel" name="label_out_mat">
+             <property name="text"><string>Материал:</string></property>
+            </widget>
+           </item>
+           <item row="0" column="1">
+            <widget class="QComboBox" name="out_mat_combo"/>
+           </item>
+           <item row="1" column="0">
+            <widget class="QLabel" name="label_out_site">
+             <property name="text"><string>Объект:</string></property>
+            </widget>
+           </item>
+           <item row="1" column="1">
+            <widget class="QComboBox" name="out_site_combo"/>
+           </item>
+           <item row="2" column="0">
+            <widget class="QLabel" name="label_out_amount">
+             <property name="text"><string>Количество:</string></property>
+            </widget>
+           </item>
+           <item row="2" column="1">
+            <widget class="QDoubleSpinBox" name="out_amount">
+             <property name="minimum"><double>0.010000000000000</double></property>
+             <property name="maximum"><double>1000000.000000000000000</double></property>
+            </widget>
+           </item>
+           <item row="3" column="0">
+            <widget class="QLabel" name="label_out_note">
+             <property name="text"><string>Примечание:</string></property>
+            </widget>
+           </item>
+           <item row="3" column="1">
+            <widget class="QLineEdit" name="out_note">
+             <property name="placeholderText"><string>На какие работы выдано</string></property>
+            </widget>
+           </item>
+           <item row="4" column="0" colspan="2">
+            <widget class="QPushButton" name="out_btn">
+             <property name="text"><string>Списать на объект</string></property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="tab_history">
+       <attribute name="title">
+        <string>Журнал операций</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="verticalLayout_history">
+        <item>
+         <widget class="QTableWidget" name="history_table">
+          <property name="editTriggers">
+           <set>QAbstractItemView::NoEditTriggers</set>
+          </property>
+          <column><property name="text"><string>Дата и время</string></property></column>
+          <column><property name="text"><string>Тип операции</string></property></column>
+          <column><property name="text"><string>Материал</string></property></column>
+          <column><property name="text"><string>Кол-во</string></property></column>
+          <column><property name="text"><string>Объект / Поставщик</string></property></column>
+          <column><property name="text"><string>Примечание</string></property></column>
+          <column><property name="text"><string>Ед.</string></property></column>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="tab_sites">
+       <attribute name="title">
+        <string>Строительные объекты</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="verticalLayout_sites">
+        <item>
+         <widget class="QGroupBox" name="groupBox_site">
+          <property name="title">
+           <string>Новый строительный объект</string>
+          </property>
+          <layout class="QHBoxLayout" name="horizontalLayout_site">
+           <item stretch="2">
+            <widget class="QLineEdit" name="site_name_input">
+             <property name="placeholderText"><string>Название объекта</string></property>
+            </widget>
+           </item>
+           <item stretch="2">
+            <widget class="QLineEdit" name="site_addr_input">
+             <property name="placeholderText"><string>Адрес</string></property>
+            </widget>
+           </item>
+           <item stretch="2">
+            <widget class="QLineEdit" name="site_foreman_input">
+             <property name="placeholderText"><string>ФИО прораба</string></property>
+            </widget>
+           </item>
+           <item stretch="1">
+            <widget class="QPushButton" name="add_site_btn">
+             <property name="text"><string>Добавить объект</string></property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="QTableWidget" name="sites_table">
+          <property name="editTriggers">
+           <set>QAbstractItemView::NoEditTriggers</set>
+          </property>
+          <column><property name="text"><string>ID</string></property></column>
+          <column><property name="text"><string>Название объекта</string></property></column>
+          <column><property name="text"><string>Адрес</string></property></column>
+          <column><property name="text"><string>Ответственный прораб</string></property></column>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
